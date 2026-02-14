@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .registration-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .registration-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .registration-header h2 {
+            font-weight: 700;
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .registration-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .registration-body {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+            background-color: white;
+        }
+        
+        .row-cols-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-row-full {
+            grid-column: 1 / -1;
+        }
+        
+        .address-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .address-section h4 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .qualification-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .qualification-section h4 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            color: white;
+        }
+        
+        .required {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .form-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .row-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .registration-body {
+                padding: 25px;
+            }
+            
+            .registration-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 700px;">
+        <div class="registration-container">
+            <!-- Header -->
+            <div class="registration-header">
+                <h2><i class="fas fa-user-tie"></i> Job Seeker Registration</h2>
+                <p>Create your professional profile and start your career journey</p>
+            </div>
+
+            <!-- Form -->
+            <div class="registration-body">
+                <form th:action="@{/applicant/register}" method="POST" th:object="${applicant}">
+                    
+                    <!-- Personal Information -->
+                    <div class="row-cols-2">
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="name" class="form-control" th:field="*{name}" 
+                                   placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" class="form-control" th:field="*{email}" 
+                                   placeholder="your.email@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" class="form-control" th:field="*{mobile}" 
+                                   placeholder="10-digit mobile number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" class="form-control" th:field="*{DOB}" required>
+                        </div>
+                    </div>
+
+                    <!-- Address Information -->
+                    <div class="address-section">
+                        <h4><i class="fas fa-map-pin"></i> Address Information</h4>
+                        <div class="row-cols-2">
+                            <div class="form-group">
+                                <label for="street">Street Address <span class="required">*</span></label>
+                                <input type="text" id="street" class="form-control" 
+                                       th:field="*{address.street}" placeholder="Street address" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city">City <span class="required">*</span></label>
+                                <input type="text" id="city" class="form-control" 
+                                       th:field="*{address.city}" placeholder="City name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="state">State <span class="required">*</span></label>
+                                <input type="text" id="state" class="form-control" 
+                                       th:field="*{address.state}" placeholder="State name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="zipcode">Postal Code <span class="required">*</span></label>
+                                <input type="text" id="zipcode" class="form-control" 
+                                       th:field="*{address.zipCode}" placeholder="Postal code" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Qualification Information -->
+                    <div class="qualification-section">
+                        <h4><i class="fas fa-graduation-cap"></i> Education & Qualifications</h4>
+                        <div class="form-group">
+                            <label for="qualification">Highest Qualification <span class="required">*</span></label>
+                            <input type="text" id="qualification" class="form-control" 
+                                   placeholder="e.g., B.Tech Computer Science" required>
+                            <div class="form-text">You can add more qualifications after registration</div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <a href="/home" class="btn-secondary" style="text-align: center;">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-check-circle"></i> Register
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Already registered -->
+                    <div class="text-center mt-4" style="color: #666;">
+                        Already registered? <a href="/applicant/login" style="color: var(--secondary); font-weight: 600; text-decoration: none;">Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
